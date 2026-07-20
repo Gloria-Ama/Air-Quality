@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  /* --- Design tokens: "instrument panel" theme, palette verte/blanche --- */
+  --ink: #f6faf7;          /* fond principal, blanc légèrement teinté de vert */
+  --panel: #ffffff;        /* fond des panneaux/cartes, blanc pur */
+  --panel-line: #d7e6dc;   /* lignes / bordures subtiles, vert pâle */
+  --mist: #5c7568;         /* texte secondaire, vert-gris feutré */
+  --cloud: #12271b;        /* texte principal, vert-noir profond */
+  --haze-blue: #2f8f5b;    /* accent primaire : feuillage / vert forêt */
+  --amber: #b8801f;        /* accent : risque modéré (assombri pour rester lisible sur blanc) */
+  --coral: #c23c48;        /* accent : risque élevé (assombri pour rester lisible sur blanc) */
+  --low: #2f9e63;           /* risque faible, vert */
+  --on-accent: #ffffff;    /* texte posé sur un fond de couleur pleine */
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 1200px 600px at 15% -10%, rgba(47, 143, 91, 0.08), transparent),
+    radial-gradient(ellipse 900px 500px at 100% 0%, rgba(217, 164, 65, 0.05), transparent),
+    var(--ink);
+  color: var(--cloud);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--haze-blue);
+  color: var(--on-accent);
+}
+
+a {
+  color: var(--haze-blue);
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--haze-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
